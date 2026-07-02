@@ -11,6 +11,10 @@
   --top-4: #ffecb3;
   --top-5: #c5e1a5;
   --top-6: #e1bee7;
+  --top-7: #ffe0b2;
+  --top-8: #b2ebf2;
+  --top-9: #f8bbd0;
+  --top-10: #d1c4e9;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 }
 
@@ -123,6 +127,7 @@ thead th {
   color: var(--text);
   font-weight: 600;
   border-bottom: 2px solid var(--border);
+  border-top: none;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -133,10 +138,32 @@ thead th {
   font-weight: 600;
 }
 
+tr > *:first-child {
+  border-left: none;
+}
+
+tr > *:last-child {
+  border-right: none;
+}
+
+tbody tr:last-child > * {
+  border-bottom: none;
+}
+
 .sticky-col {
   position: sticky;
   left: 0;
   z-index: 3;
+}
+
+.sticky-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
 }
 
 thead th.sticky-col {
@@ -148,11 +175,23 @@ td .sticky-col,
   background: var(--card);
 }
 
-.award-table input[type='text'] {
-  width: 5.5rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 0.25rem 0.35rem;
+.input-cell {
+  padding: 0;
+  position: relative;
+  /* Gives the cell an explicit height so the input's height: 100% has something
+     concrete to resolve against once the table layout stretches the cell to the
+     row's actual height. */
+  height: 1px;
+}
+
+.input-cell input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.4rem 0.5rem;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -163,18 +202,11 @@ td .sticky-col,
   text-align: left;
 }
 
-.standings-table input[type='number'] {
-  width: 4.5rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 0.25rem 0.35rem;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-input:focus {
-  outline: 2px solid var(--text);
-  outline-offset: 1px;
+.input-cell input:focus {
+  position: relative;
+  z-index: 1;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--text);
 }
 
 .place-oval {
@@ -210,4 +242,43 @@ input:focus {
 
 .place-1 {
   background-color: var(--top-1);
+}
+
+.place-7 {
+  background-color: var(--top-7);
+}
+
+.place-8 {
+  background-color: var(--top-8);
+}
+
+.place-9 {
+  background-color: var(--top-9);
+}
+
+.place-10 {
+  background-color: var(--top-10);
+}
+
+.option-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.option-field input[type='number'] {
+  width: 4.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.option-field input:focus {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
 }
